@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/adr/ADR-007-no-legacy-data-migration.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/adr/ADR-007-no-legacy-data-migration.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/adr/ADR-007-no-legacy-data-migration.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/adr/ADR-007-no-legacy-data-migration.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # ADR-007 — Ne pas migrer automatiquement les anciennes Todo
 

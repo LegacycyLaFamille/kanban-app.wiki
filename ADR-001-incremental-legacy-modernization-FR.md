@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/adr/ADR-001-incremental-legacy-modernization.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/adr/ADR-001-incremental-legacy-modernization.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/adr/ADR-001-incremental-legacy-modernization.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/adr/ADR-001-incremental-legacy-modernization.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # ADR-001 — Modernisation incrémentale du legacy
 
@@ -38,6 +38,9 @@ Les principales zones legacy actuelles sont :
 
 - `frontend/src/app/legacy/`
 - `backend/src/legacy/`
+
+Mise à jour : la dernière étape est faite, ces deux dossiers ont été retirés
+avec l'[ADR-011](ADR-011-remove-legacy-todolist-FR).
 
 ## Alternatives étudiées
 

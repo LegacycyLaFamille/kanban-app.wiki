@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/standards/ACCESSIBILITY_STATEMENT.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/standards/ACCESSIBILITY_STATEMENT.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/standards/ACCESSIBILITY_STATEMENT.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/standards/ACCESSIBILITY_STATEMENT.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Déclaration d'accessibilité — BROUILLON
 
@@ -60,8 +60,7 @@ Ce qui a été fait (détail dans [ACCESSIBILITY_RGAA.fr.md](ACCESSIBILITY_RGAA-
 
 ### Contenus non soumis à l'obligation d'accessibilité
 
-- L'ancienne application TodoList, accessible sur `/legacy`, conservée le
-  temps de sa dépréciation et exclue de la démarche.
+Aucun : l'ancienne application TodoList a été retirée.
 
 ## Établissement de cette déclaration
 

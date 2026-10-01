@@ -1,4 +1,4 @@
-> Generated from [`README.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/README.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`README.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/README.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Kanban Project Documentation
 
@@ -69,9 +69,9 @@ The application remains a **modular monolith** and is migrated progressively.
 - **My Tasks**, **notifications** (event-driven, RabbitMQ), **data export**, **admin dashboard**.
 - **Accessibility**: RGAA checklist, automated axe audit of every page, colour-blind palette.
 - **Observability**: OpenTelemetry, Prometheus, Loki, Tempo, Grafana.
-- The legacy TodoList is still available on `/legacy`.
+- The legacy TodoList has been removed ([ADR-011](ADR-011-remove-legacy-todolist)); its data is archived by a one-shot script.
 
-Not done yet: change password and account deletion (the profile buttons exist, the backend routes do not), the accessibility statement, frontend tests in CI.
+Not done yet: publishing the accessibility statement, frontend tests in CI.
 
 Route by route: [docs/frontend/FEATURES.md](FEATURES).
 
@@ -87,12 +87,14 @@ Route by route: [docs/frontend/FEATURES.md](FEATURES).
 ### Audit
 
 - [`audit/LEGACY_AUDIT.md`](LEGACY_AUDIT) — technical audit of the legacy repository (also in [French](LEGACY_AUDIT-FR)).
+- [`audit/AUTH_AUDIT.md`](AUTH_AUDIT) — authentication audit (S3-07): findings, fixes, evidence
+- [`audit/AUTHORIZATION_AUDIT.md`](AUTHORIZATION_AUDIT) — authorization audit (S3-08): owner / member / outsider matrix
 
 ### Architecture and decisions
 
 - [`architecture/FRONTEND_MIGRATION.md`](FRONTEND_MIGRATION) — frontend migration strategy and current state
 - [`architecture/BACKEND_MIGRATION.md`](BACKEND_MIGRATION) — backend migration strategy, data model, authorization
-- [`adr/`](ADR-Index) — Architecture Decision Records (ADR-001 to ADR-010)
+- [`adr/`](ADR-Index) — Architecture Decision Records (ADR-001 to ADR-011)
 
 ### Backend
 
@@ -146,5 +148,5 @@ Every document under `adr/`, `architecture/`, `standards/` and `team/` has a Fre
 - Users are informed before the upgrade so they can preserve relevant information and recreate still-needed tasks after account creation and authentication.
 - RabbitMQ provides the event-driven workflow.
 - Project access is decided in one place (`ProjectAccessGuard`): owner, EDITOR and VIEWER roles.
-- The landing page is served on `/`, the legacy app on `/legacy` (ADR-010, proposed).
+- The landing page is served on `/` (ADR-010); the legacy TodoList is removed, its data kept in the `LegacyTodoItem` archive (ADR-011, proposed).
 - Docker, GitHub Actions, ESLint, tests, coverage, and static quality analysis are part of the modernization.

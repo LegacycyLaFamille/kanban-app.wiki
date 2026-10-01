@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/architecture/FRONTEND_MIGRATION.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/architecture/FRONTEND_MIGRATION.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/architecture/FRONTEND_MIGRATION.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/architecture/FRONTEND_MIGRATION.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Migration du frontend legacy vers la nouvelle architecture
 
@@ -201,14 +201,14 @@ frontend est organisé par fonctionnalité et entièrement en TypeScript hors
 | `kanban`                         | Fait : un board par page, glisser-déposer, cartes colorées    |
 | `tasks`                          | Fait : My Tasks                                               |
 | `notifications`                  | Fait : page et badge des non-lues                             |
-| `profile`                        | Fait, sauf changement de mot de passe et suppression de compte (pas de route backend) |
+| `profile`                        | Fait : informations, changement de mot de passe, suppression du compte, accessibilité, export |
 | `admin`                          | Fait : tableau de bord, assignation                           |
 | `landing`                        | Fait : landing page sur `/`                                   |
 | `users`                          | Vide : les besoins sont couverts par `auth`, `profile` et `admin` |
 
-La TodoList legacy est toujours servie, sur `/legacy`
-([ADR-010](ADR-010-landing-page-and-legacy-route-FR)) ; sa
-suppression (étape 6) n'a pas commencé.
+L'étape 6 est faite : la TodoList legacy et `app/legacy/` ont été retirées
+([ADR-011](ADR-011-remove-legacy-todolist-FR)). Le frontend est entièrement en
+TypeScript.
 
 Routes et comportement de chaque fonctionnalité :
 [docs/frontend/FEATURES.md](FEATURES).

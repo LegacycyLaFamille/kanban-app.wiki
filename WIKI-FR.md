@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/team/WIKI.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/team/WIKI.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/team/WIKI.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/team/WIKI.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Documentation et wiki GitHub
 

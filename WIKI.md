@@ -1,4 +1,4 @@
-> Generated from [`docs/team/WIKI.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/team/WIKI.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`docs/team/WIKI.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/team/WIKI.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Documentation and the GitHub Wiki
 

@@ -1,4 +1,4 @@
-> Generated from [`docs/standards/CODE_QUALITY.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/standards/CODE_QUALITY.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`docs/standards/CODE_QUALITY.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/standards/CODE_QUALITY.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Code Quality Standards
 

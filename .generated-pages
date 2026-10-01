@@ -25,10 +25,16 @@ ADR-009-reshaped-ui-FR.md
 ADR-009-reshaped-ui.md
 ADR-010-landing-page-and-legacy-route-FR.md
 ADR-010-landing-page-and-legacy-route.md
+ADR-011-remove-legacy-todolist-FR.md
+ADR-011-remove-legacy-todolist.md
 ADR-Index-FR.md
 ADR-Index.md
 API_CONVENTIONS-FR.md
 API_CONVENTIONS.md
+AUTHORIZATION_AUDIT-FR.md
+AUTHORIZATION_AUDIT.md
+AUTH_AUDIT-FR.md
+AUTH_AUDIT.md
 Accueil.md
 BACKEND_MIGRATION-FR.md
 BACKEND_MIGRATION.md
@@ -42,6 +48,7 @@ FEATURES.md
 FRONTEND_MIGRATION-FR.md
 FRONTEND_MIGRATION.md
 Frontend-README.md
+GDPR.md
 GIT_CONVENTIONS-FR.md
 GIT_CONVENTIONS.md
 Get_started.md

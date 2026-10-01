@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/adr/ADR-010-landing-page-and-legacy-route.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/adr/ADR-010-landing-page-and-legacy-route.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/adr/ADR-010-landing-page-and-legacy-route.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/adr/ADR-010-landing-page-and-legacy-route.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # ADR-010 — Landing page sur `/`, application legacy déplacée sur `/legacy`
 
@@ -82,4 +82,4 @@ Aucun
 
 ## Remplacé par
 
-Aucun
+[ADR-011](ADR-011-remove-legacy-todolist-FR), pour la route `/legacy` : l'application legacy a été retirée.

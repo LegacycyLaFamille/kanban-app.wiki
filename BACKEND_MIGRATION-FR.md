@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/architecture/BACKEND_MIGRATION.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/architecture/BACKEND_MIGRATION.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/architecture/BACKEND_MIGRATION.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/architecture/BACKEND_MIGRATION.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Migration du backend legacy vers l’architecture cible
 

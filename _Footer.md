@@ -1,1 +1,1 @@
-Generated from [`docs/`](https://github.com/LegacycyLaFamille/kanban-app/tree/feat/S3-board-scoped-kanban/docs) at [`5e280c1`](https://github.com/LegacycyLaFamille/kanban-app/commit/5e280c1) by `scripts/sync-wiki.mjs`. Edit the repository, not the wiki.
+Generated from [`docs/`](https://github.com/LegacycyLaFamille/kanban-app/tree/main/docs) at [`33825c1`](https://github.com/LegacycyLaFamille/kanban-app/commit/33825c1) by `scripts/sync-wiki.mjs`. Edit the repository, not the wiki.

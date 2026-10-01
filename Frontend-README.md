@@ -1,4 +1,4 @@
-> Generated from [`frontend/README.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/frontend/README.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`frontend/README.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/frontend/README.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Kanban App — Frontend
 
@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-The dev server proxies `/api` (and the legacy app's `/items`) to
+The dev server proxies `/api` to
 `http://localhost:3000`. To call another API, set `VITE_API_URL`
 (default `/api/v1`).
 
@@ -41,7 +41,7 @@ tests yourself before opening one: they are not in CI yet
 
 ```text
 src/
-├── app/            router, providers, layouts (sidebar), legacy app (/legacy)
+├── app/            router, providers, layouts (sidebar)
 ├── features/       one folder per feature: api/, hooks/, components/, pages/, types/
 │   ├── landing/    landing page on /
 │   ├── auth/       session, login/register, route guards

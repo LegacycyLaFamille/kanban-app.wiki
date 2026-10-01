@@ -1,4 +1,4 @@
-> Generated from [`docs/standards/ACCESSIBILITY_STATEMENT.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/standards/ACCESSIBILITY_STATEMENT.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`docs/standards/ACCESSIBILITY_STATEMENT.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/standards/ACCESSIBILITY_STATEMENT.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Accessibility statement — DRAFT
 
@@ -59,8 +59,7 @@ What has been done (details in [ACCESSIBILITY_RGAA.md](ACCESSIBILITY_RGAA)):
 
 ### Content exempt from the accessibility requirement
 
-- The former TodoList application, reachable at `/legacy`, kept while it is
-  phased out and excluded from this work.
+None: the former TodoList application has been removed.
 
 ## Preparation of this statement
 

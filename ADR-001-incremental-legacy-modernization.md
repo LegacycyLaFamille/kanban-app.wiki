@@ -1,4 +1,4 @@
-> Generated from [`docs/adr/ADR-001-incremental-legacy-modernization.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/adr/ADR-001-incremental-legacy-modernization.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`docs/adr/ADR-001-incremental-legacy-modernization.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/adr/ADR-001-incremental-legacy-modernization.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # ADR-001 — Incremental Legacy Modernization
 
@@ -34,10 +34,9 @@ The migration sequence is:
 6. Replace functionality progressively.
 7. Remove legacy code only after its replacement is operational and validated.
 
-The current legacy boundaries include:
-
-- `frontend/src/app/legacy/`
-- `backend/src/legacy/`
+The legacy boundaries were `frontend/src/app/legacy/` and
+`backend/src/legacy/`. Step 7 is done: both were removed with
+[ADR-011](ADR-011-remove-legacy-todolist).
 
 ## Alternatives Considered
 

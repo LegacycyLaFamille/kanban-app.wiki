@@ -23,12 +23,14 @@
 - [ADR-008 — RabbitMQ for Event-Driven Workflows](ADR-008-rabbitmq-events) · [FR](ADR-008-rabbitmq-events-FR)
 - [ADR-009 — Reshaped as the Frontend UI Foundation](ADR-009-reshaped-ui) · [FR](ADR-009-reshaped-ui-FR)
 - [ADR-010 — Landing Page on /, Legacy App Moved to /legacy](ADR-010-landing-page-and-legacy-route) · [FR](ADR-010-landing-page-and-legacy-route-FR)
+- [ADR-011 — Remove the Legacy TodoList Application](ADR-011-remove-legacy-todolist) · [FR](ADR-011-remove-legacy-todolist-FR)
 
 **Backend**
 
 - [User Roles and the Admin Guard](ADMIN_ROLE)
 - [User Data Export](DATA_EXPORT)
 - [Event Bus](EVENTS)
+- [GDPR (RGPD) Compliance](GDPR)
 - [Integration Tests](INTEGRATION_TESTS)
 - [Legacy Data Migration (MySQL / SQLite → PostgreSQL)](LEGACY_DATA_MIGRATION)
 - [Notifications](NOTIFICATIONS)
@@ -61,6 +63,8 @@
 
 **Audit**
 
+- [Authentication audit (S3-07)](AUTH_AUDIT) · [FR](AUTH_AUDIT-FR)
+- [Authorization audit (S3-08)](AUTHORIZATION_AUDIT) · [FR](AUTHORIZATION_AUDIT-FR)
 - [Complete Technical Audit — Legacy TodoList Application](LEGACY_AUDIT) · [FR](LEGACY_AUDIT-FR)
 
 **Other**

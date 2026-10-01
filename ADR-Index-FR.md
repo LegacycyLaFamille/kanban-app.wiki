@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/adr/README.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/adr/README.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/adr/README.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/adr/README.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Architecture Decision Records
 
@@ -26,7 +26,8 @@ Les ADR documentent les décisions d'architecture importantes, les raisons de ce
 | ADR-007 | Ne pas migrer automatiquement les anciennes Todo | Accepted |
 | ADR-008 | RabbitMQ pour les workflows event-driven | Accepted |
 | ADR-009 | Reshaped comme fondation UI frontend | Accepted |
-| ADR-010 | Landing page sur `/`, application legacy déplacée sur `/legacy` | Proposed |
+| ADR-010 | Landing page sur `/`, application legacy déplacée sur `/legacy` | Proposed (partie `/legacy` remplacée par l'ADR-011) |
+| ADR-011 | Retrait de l'application TodoList legacy | Proposed |
 
 ## Convention de nommage
 

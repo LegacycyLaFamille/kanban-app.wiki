@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/standards/README.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/standards/README.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/standards/README.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/standards/README.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Standards du projet
 

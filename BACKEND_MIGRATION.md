@@ -1,4 +1,4 @@
-> Generated from [`docs/architecture/BACKEND_MIGRATION.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/architecture/BACKEND_MIGRATION.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+> Generated from [`docs/architecture/BACKEND_MIGRATION.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/architecture/BACKEND_MIGRATION.md). Edit that file in the repository: changes made here are overwritten on the next publish.
 
 # Backend Legacy Migration to the Target Architecture
 
@@ -507,6 +507,10 @@ A legacy section should only be removed when:
 - CI is successful;
 - the new persistence layer works;
 - no active feature still depends on that code.
+
+Done: `backend/src/legacy/` and the `/api/legacy` API were removed with
+[ADR-011](ADR-011-remove-legacy-todolist). Only the one-shot data migration script
+remains, until every deployed stack's TodoList data is archived.
 
 ---
 

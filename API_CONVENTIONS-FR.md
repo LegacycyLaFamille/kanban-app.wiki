@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/standards/API_CONVENTIONS.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/standards/API_CONVENTIONS.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/standards/API_CONVENTIONS.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/standards/API_CONVENTIONS.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Conventions API et backend
 

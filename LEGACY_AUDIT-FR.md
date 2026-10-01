@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/audit/LEGACY_AUDIT.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/audit/LEGACY_AUDIT.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
+> Page générée depuis [`docs/audit/LEGACY_AUDIT.fr.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/main/docs/audit/LEGACY_AUDIT.fr.md). Modifiez ce fichier dans le dépôt : les modifications faites ici seront écrasées à la prochaine publication.
 
 # Audit technique complet — Application Legacy TodoList
 
