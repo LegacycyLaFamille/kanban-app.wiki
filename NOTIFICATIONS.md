@@ -1,0 +1,160 @@
+> Generated from [`docs/backend/NOTIFICATIONS.md`](https://github.com/LegacycyLaFamille/kanban-app/blob/feat/S3-board-scoped-kanban/docs/backend/NOTIFICATIONS.md). Edit that file in the repository: changes made here are overwritten on the next publish.
+
+# Notifications
+
+In-app notifications are produced asynchronously from task events: the HTTP
+request that changes a task never writes notifications itself.
+
+```text
+PATCH /tasks/:id ──► TaskService ──► task.completed ──► RabbitMQ (kanban.events)
+                                                              │
+                                    queue notifications.task-events
+                                                              │
+                     NotificationService ◄── notification consumer
+                              │
+                        Notification rows (PostgreSQL)
+```
+
+## Which events notify whom
+
+| Event            | Who is notified                                                    |
+| ---------------- | ------------------------------------------------------------------ |
+| `task.created`   | Everyone on the project, except a new assignee (gets `task.assigned`) |
+| `task.completed` | Everyone on the project (the task reached `DONE`)                  |
+| `task.assigned`  | The new assignee                                                   |
+| `task.updated`   | The task's assignee only, and only when the update is neither an assignment nor a completion |
+
+"Everyone on the project" means the owner and the members (`ProjectMember`),
+whatever their role. In every case **the user who triggered the event
+(`actorId`) is never notified**, recipients are limited to users who still
+have access to the project, and one action never produces two notifications
+for the same person (e.g. assigning a task to someone sends them only
+`task.assigned`). If the project was deleted before the event is processed,
+nothing is created. Rules: `NotificationService.notifyTaskEvent`.
+
+Plain status moves (drag and drop between To Do and In Progress) only reach
+the assignee, so a busy board does not flood the whole team.
+
+## Data
+
+`Notification` table, one row per (event, recipient):
+
+| Column      | Content                                                     |
+| ----------- | ----------------------------------------------------------- |
+| `userId`    | Recipient (deleted with the user)                           |
+| `type`      | Source event type, e.g. `task.completed`                    |
+| `eventId`   | Source event id                                             |
+| `actorId`   | User who acted, `null` for system events                    |
+| `projectId` | Project (notifications are deleted with the project)        |
+| `taskId`    | Task, kept as a plain id: the notification survives the task |
+| `taskTitle` | Title at the time of the event                              |
+| `readAt`    | `null` until read                                           |
+| `createdAt` | When the event happened (`occurredAt`)                      |
+
+The frontend builds the text from `type`, `taskTitle` and the actor, so no
+user-generated HTML is stored.
+
+## API
+
+All routes require authentication and only ever return or change the
+authenticated user's own notifications (full spec in `backend/docs/openapi.yaml`).
+
+| Route | Description |
+| ----- | ----------- |
+| `GET /api/v1/notifications?unread=&limit=&cursor=` | Newest first. `unread=true` keeps unread ones, `limit` 1–100 (default 20), `cursor` = `nextCursor` of the previous page. Returns `{ items, nextCursor }` |
+| `GET /api/v1/notifications/unread-count` | `{ count }`, for a badge |
+| `PATCH /api/v1/notifications/:id/read` | Marks one as read. Idempotent: an already read notification keeps its `readAt` |
+| `POST /api/v1/notifications/read-all` | Marks all as read, returns `{ updated }` |
+
+Each item contains what the frontend needs to render it:
+
+```json
+{
+  "id": "…",
+  "type": "task.completed",
+  "readAt": null,
+  "createdAt": "2026-09-30T10:00:00.000Z",
+  "project": { "id": "…", "name": "Kanban" },
+  "task": { "id": "…", "title": "Écrire la doc" },
+  "actor": { "id": "…", "name": "Alice" }
+}
+```
+
+Access rules:
+
+- another user's notification answers **404** `NOTIFICATION_NOT_FOUND`, the
+  same as a missing one, so ids cannot be probed;
+- a `cursor` that is not one of the user's notifications answers **400**
+  `INVALID_CURSOR`;
+- unknown query parameters are rejected (**400** `VALIDATION_ERROR`).
+
+## Idempotency strategy (duplicate deliveries)
+
+RabbitMQ delivers **at least once**: an event can be delivered again when
+the consumer crashes or loses its connection after writing to the database
+but before its acknowledgement reaches the broker, or when a failed message
+is retried (S2-28). The consumer must therefore produce the same result
+whether it sees an event once or several times.
+
+Strategy: **natural idempotency key in the database**, no separate
+"processed events" table.
+
+- Every event carries a unique `id` (UUID generated by `createEvent`), kept
+  identical across redeliveries.
+- A notification is identified by `(eventId, userId)`, enforced by a unique
+  index in PostgreSQL.
+- Inserts use `createMany({ skipDuplicates: true })`: rows that already exist
+  are skipped by the database, atomically, even with concurrent consumers.
+- The consumer then acknowledges the message normally: a duplicate is a
+  success, not an error, so it never lands in the dead-letter queue.
+
+Consequences:
+
+- A redelivered event creates nothing and is logged:
+  `[notifications] task.completed 96c9…: 0 created for 1 recipient(s) (1 already existed)`.
+- A partially processed event (crash after some rows were written) is
+  completed on redelivery: only the missing recipients are inserted.
+- A new event about the same task (e.g. the task is reopened then completed
+  again) has a new `id`, so it notifies again, as expected.
+
+Tested at three levels: `NotificationService` (same event twice), the
+consumer through the Event Bus (double delivery and partial redelivery),
+and end-to-end on real RabbitMQ and PostgreSQL during S2-26.
+
+New consumers must follow the same rule: derive a unique key from
+`event.id` for every side effect they persist.
+
+## Failures
+
+- Broker down when the task changes: the task is still saved, the event is
+  logged as lost (`Event lost: could not be published`), no notification is
+  created.
+- Consumer error (e.g. database down): retried 3 times, 5 s apart, then sent
+  to `kanban.events.dead-letter`. Duplicates caused by retries are harmless
+  (see the idempotency strategy above). Details in
+  [EVENTS.md](EVENTS#failures-and-retries).
+
+## Code
+
+- `src/modules/tasks/task.events.ts`: task event types
+- `src/modules/notifications/NotificationService.ts`: recipients and creation
+- `src/modules/notifications/PrismaNotificationRepository.ts`: idempotent insert
+- `src/modules/notifications/notification.consumer.ts`: subscription, started
+  in `src/main.ts` through `notification.bootstrap.ts`
+- `src/modules/notifications/NotificationController.ts`,
+  `notification.routes.ts`, `notification.schema.ts`: API
+
+## Frontend
+
+- **Badge**: the "Notifications" entry of the sidebar shows the unread count
+  (`UnreadNotificationsProvider`, `GET /notifications/unread-count`). It polls
+  every 30 s, backs off up to 5 min on errors, skips hidden tabs and refreshes
+  when the tab regains focus. Screen readers get the count as text
+  ("3 unread notifications").
+- **Page** `/notifications`: All / Unread filter, "Mark all as read",
+  paginated with "Load more" (cursor). Clicking a notification marks it read
+  and opens its project's Kanban (task notifications) or the project page.
+  Notifications carry no board, so that Kanban shows all the project's tasks.
+- Messages are built in `frontend/src/features/notifications/utils/notificationMessage.ts`
+  ("Ada assigned you to "Fix login"", "Ada changed the priority and deadline
+  of …").
